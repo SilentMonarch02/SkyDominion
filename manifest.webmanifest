@@ -1,0 +1,19 @@
+{
+  "name": "Sky Dominion \u2014 Mobile Flight Combat",
+  "short_name": "Sky Dominion",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071521",
+  "theme_color": "#071521",
+  "description": "Three.js mobile flight combat prototype",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

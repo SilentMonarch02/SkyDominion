@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071521"><meta name="description" content="Sky Dominion — mobile 3D flight combat game">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg">
+<title>Sky Dominion</title><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head><body><canvas id="game"></canvas><div id="hud">
+<div class="top"><span>SKY DOMINION · COMBAT AIR PATROL</span><span id="qualityTag">LOW MEMORY MODE</span></div>
+<div class="stats"><span>SPD <b id="speed">0</b></span><span>ALT <b id="alt">0</b></span><span>HDG <b id="heading">000</b></span></div>
+<div id="radar"><canvas id="radarCanvas" width="120" height="120"></canvas></div>
+<div id="cockpitPanel" class="hidden">
+ <div class="mfd"><b>TACTICAL DISPLAY</b><canvas id="tacticalCanvas" width="220" height="150"></canvas><div id="targetReadout">NO TRACK</div></div>
+ <div class="mfd instruments"><b>FLIGHT COMPUTER</b><div class="instrumentGrid"><span>IAS <strong id="ias">0</strong><small>KT</small></span><span>ALT <strong id="instAlt">0</strong><small>FT</small></span><span>V/S <strong id="vs">0</strong><small>FPM</small></span><span>AOA <strong id="aoa">0</strong><small>DEG</small></span><span>G-LOAD <strong id="gload">1.0</strong><small>G</small></span><span>TRIM <strong id="trim">0</strong><small>%</small></span></div><div class="computerLine" id="computerLine">FLIGHT COMPUTER · STANDBY</div></div>
+ <div id="stickReadout">CONTROL INPUT <b id="stickValues">P 0 · R 0</b></div>
+</div>
+<div id="objective">OBJECTIVE: LAUNCH SORTIE</div><div id="message">Select a mission and start flying</div>
+<div class="resources">FUEL <b id="fuel">100%</b>　 MISSILES <b id="ammo">6</b>　 TARGETS <b id="kills">0/3</b></div>
+<section id="menu"><div class="logo">SKY <b>DOMINION</b></div><p>THREE.JS MOBILE FLIGHT COMBAT</p><div class="panel">
+<label>AIRCRAFT</label><select id="aircraft"><option>F/A-18 HORNET</option><option>F-22 RAPTOR</option><option>F-16 FIGHTING FALCON</option><option>SU-27 FLANKER</option></select>
+<label>GRAPHICS</label><select id="quality"><option value="low">LOW · 2 GB RAM</option><option value="balanced">BALANCED</option><option value="high">HIGH</option></select>
+<label>MISSION</label><select id="mission"><option value="patrol">AIR PATROL · 3 HOSTILES</option><option value="carrier">CARRIER APPROACH</option><option value="canyon">CANYON FLIGHT</option></select>
+<button id="start">START MISSION</button><small>Landscape mode recommended · Touch controls</small></div><small class="note">Single-player campaign prototype · Multiplayer-ready expansion point</small></section>
+<div id="controls" class="hidden"><div id="stickArea"><div id="stick"></div><small>STEER</small></div><div class="buttons">
+<button id="throttle">THROTTLE <b>HOLD</b></button><button id="fire">GUN <b>FIRE</b></button><button id="missile">MISSILE <b>6</b></button><button id="flare">FLARE <b>3</b></button><button id="camera">CAMERA</button><button id="gear">GEAR <b>DOWN</b></button><button id="flaps">FLAPS <b>0°</b></button><button id="brake">AIR BRAKE</button><button id="pause">PAUSE</button></div></div>
+<div id="pausePanel" class="hidden"><div class="panel"><h2>FLIGHT PAUSED</h2><button id="resume">RESUME</button><button id="back">MAIN MENU</button></div></div>
+<div id="resultPanel" class="hidden"><div class="panel"><h2 id="resultTitle">MISSION COMPLETE</h2><p id="resultText"></p><button id="again">FLY AGAIN</button><button id="resultMenu">MAIN MENU</button></div></div>
+</div><script type="module" src="./game.js"></script></body></html>
